@@ -208,3 +208,14 @@ li .status,p .status{margin:0 0 0 6px}
 .faq h3{font-size:19px;margin-bottom:6px}
 .faq p{margin:0;color:var(--soft)}
 @media (max-width:720px){.faq{grid-template-columns:minmax(0,1fr)}}
+/* Workout photos */
+.shot{margin:0}
+.shot img{display:block;width:100%;height:auto;object-fit:cover;border-radius:12px;background:var(--alt)}
+.shot.wide img{aspect-ratio:21/9;max-height:440px}
+.shot.wide{margin-bottom:40px}
+.shot.wide.lift img{aspect-ratio:16/9;max-height:520px;object-position:50% 30%}
+.shot.side img{aspect-ratio:4/3}
+.shot.right{float:right;width:min(44%,480px);margin:0 0 20px 40px}
+@media (max-width:760px){.shot.right{float:none;width:100%;margin:0 0 24px}.shot.wide img{aspect-ratio:16/9}}
+.photo-strip{padding-bottom:0}
+main section .wrap::after{content:"";display:table;clear:both}
