@@ -219,3 +219,13 @@ li .status,p .status{margin:0 0 0 6px}
 @media (max-width:760px){.shot.right{float:none;width:100%;margin:0 0 24px}.shot.wide img{aspect-ratio:16/9}}
 .photo-strip{padding-bottom:0}
 main section .wrap::after{content:"";display:table;clear:both}
+
+/* Sign in link for gym owners and coaches (text link before the main button, as on PushPress, Stripe, Wodify, Gymdesk, Linear). Phones: top right, beside the logo. */
+.topbar .wrap{position:relative}
+@media (max-width:760px){.menu a.signin{position:absolute;top:10px;right:14px;min-height:48px;display:flex;align-items:center}}
+
+/* Ready now / Coming soon label sits on its own line under the card tag, the same in every card */
+.card .status{display:table;margin:10px 0 12px}
+
+/* Sample report card in How it works, part 4 (card styles live in sample-report.css) */
+.feature .sample-teaser{margin-top:0}
