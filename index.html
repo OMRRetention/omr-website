@@ -1,233 +1,32 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>Sign in · OMR Retention</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
-  <!-- This page carries its own styles (the marketing site's look), so changes
-       to the app's styles.css don't affect it. Colors match omrretention.com. -->
-  <style>
-    :root{color-scheme:light;--dk:#15171C;--y:#F2C230;--bg:#F4F4F1;--alt:#E5E6E1;--line:#D4D5CF;--soft:#52555C;--blue:#1F4FA8;--red:#C8102E;--fl:#6E727A}
-    *{box-sizing:border-box;min-width:0}
-    [hidden]{display:none !important}
-    body{margin:0;background:var(--bg);color:var(--dk);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;flex-direction:column;overflow-x:clip}
-    a{color:inherit}
-    h1,h2{font-family:Archivo,"Arial Black",Inter,sans-serif;font-weight:800;line-height:1.06;letter-spacing:-.018em;margin:0 0 .3em}
-    h1{font-size:clamp(34px,5vw,56px)}
-    p{margin:0 0 1em;max-width:62ch}
-    .w{max-width:1200px;margin:0 auto;padding:0 max(20px,4vw);width:100%}
-    a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-    .dark{background:var(--dk);color:#F4F4F1}
-    .dark p{color:#C9CBC6}
-    .dark a:focus-visible{outline-color:var(--y)}
-    /* site nav */
-    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
-    .nav .links{display:flex;align-items:center;gap:22px;font-size:15px;font-weight:500}
-    .nav .links a{text-decoration:none}
-    .nav .links a:hover{text-decoration:underline}
-    .lock{display:flex;align-items:center;gap:10px;line-height:1;text-decoration:none;color:#F4F4F1}
-    .lock b{font:700 17px/1 Unbounded,Inter,sans-serif;display:block}
-    .lock span{font:500 14px/1.15 Unbounded,Inter,sans-serif;display:block;opacity:.85}
-    @media(max-width:760px){.nav .links a:not(.btn){display:none}}
-    .head{padding:clamp(20px,4vw,48px) max(20px,4vw) clamp(28px,4vw,52px)}
-    .head p{font-size:20px;margin:0}
-    /* buttons */
-    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:6px;font:inherit;font-weight:700;font-size:17px;text-decoration:none;border:2px solid var(--dk);background:var(--y);color:var(--dk);cursor:pointer;white-space:nowrap}
-    .btn.sm{min-height:40px;padding:8px 16px;font-size:15px}
-    .btn.blue{background:var(--blue);border-color:var(--blue);color:#fff;width:100%;margin-top:18px}
-    .btn:disabled{opacity:.6;cursor:wait}
-    .linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:600;color:inherit;text-decoration:underline;cursor:pointer}
-    .linkbtn:disabled{color:var(--soft);text-decoration:none;cursor:default}
-    /* body */
-    main{flex:1;padding:clamp(28px,4vw,48px) 0 56px}
-    .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start;max-width:920px}
-    @media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}}
-    .panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:clamp(20px,3vw,28px)}
-    .side{background:var(--alt);border:1px solid var(--line);border-radius:10px;padding:22px;font-size:16px}
-    .side h2{font-size:21px;font-weight:700;margin-bottom:6px}
-    .side p{color:var(--soft);margin-bottom:10px}
-    .side a{font-weight:600}
-    label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
-    input{width:100%;min-height:52px;padding:12px 14px;border:1px solid var(--fl);border-radius:6px;font:inherit;font-size:17px;background:#fff;color:var(--dk)}
-    .note{font-size:15px;color:var(--soft);margin:18px 0 0}
-    .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:18px}
-    .row label{margin:0 0 6px}
-    .linkbtn.sm{font-size:14px;min-height:32px}
-    .hint{font-size:14px;color:var(--soft);margin:6px 0 0}
-    .forgot{margin:10px 0 0;font-size:15px}
-    .msg{font-size:15px;font-weight:500;margin:14px 0 0}
-    .msg.error{color:var(--red)}
-    footer{background:var(--dk);color:#A9ACB2;font-size:14px;padding:22px 0}
-    footer p{margin:0;max-width:none}
-    @media(prefers-reduced-motion:no-preference){.btn,.linkbtn{transition:opacity .15s}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMR Retention: keep the members you already paid to get</title>
+<meta name="description" content="OMR Retention helps independent CrossFit and strength gyms keep members. Early-warning alerts, first-90-day check-ins and win-backs. Start with a free retention check.">
+<meta property="og:title" content="OMR Retention: keep the members you already paid to get">
+<meta property="og:description" content="OMR Retention helps independent CrossFit and strength gyms keep members. Early-warning alerts, first-90-day check-ins and win-backs. Start with a free retention check.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%2315171C'/%3E%3Csvg x='3.00' y='3.00' width='94.00' height='94.00' viewBox='7.20 7.20 85.60 85.60' overflow='visible'%3E%3Cpath d='M53.76 14.20A36 36 0 0 1 85.80 46.24' style='fill:none%3Bstroke:%23F4F4F1%3Bstroke-width:14%3Bstroke-linecap:butt%3Bstroke-linejoin:round'/%3E%3Cpath d='M85.80 53.76A36 36 0 0 1 53.76 85.80' style='fill:none%3Bstroke:%23F2C230%3Bstroke-width:14%3Bstroke-linecap:butt%3Bstroke-linejoin:round'/%3E%3Cpath d='M46.24 85.80A36 36 0 0 1 14.20 53.76' style='fill:none%3Bstroke:%23F4F4F1%3Bstroke-width:14%3Bstroke-linecap:butt%3Bstroke-linejoin:round'/%3E%3Cpath d='M14.20 46.24A36 36 0 0 1 46.24 14.20' style='fill:none%3Bstroke:%23F2C230%3Bstroke-width:14%3Bstroke-linecap:butt%3Bstroke-linejoin:round'/%3E%3C/svg%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <header class="dark">
-    <div class="w">
-      <nav class="nav" aria-label="Main">
-        <a class="lock" href="https://omrretention.com/" aria-label="OMR Retention home">
-          <svg width="44" height="44" viewBox="7.2 7.2 85.6 85.6" aria-hidden="true"><path d="M53.76 14.20A36 36 0 0 1 85.80 46.24" fill="none" stroke="#F4F4F1" stroke-width="14"/><path d="M85.80 53.76A36 36 0 0 1 53.76 85.80" fill="none" stroke="#F2C230" stroke-width="14"/><path d="M46.24 85.80A36 36 0 0 1 14.20 53.76" fill="none" stroke="#F4F4F1" stroke-width="14"/><path d="M14.20 46.24A36 36 0 0 1 46.24 14.20" fill="none" stroke="#F2C230" stroke-width="14"/></svg>
-          <div><b>OMR</b><span>Retention</span></div>
-        </a>
-        <div class="links">
-          <a href="https://omrretention.com/how-it-works.html">How it works</a>
-          <a href="https://omrretention.com/pricing.html">Pricing</a>
-          <a href="https://omrretention.com/about.html">About</a>
-          <a class="btn sm" href="https://omrretention.com/free-check.html">Free retention check</a>
-        </div>
-      </nav>
-    </div>
-    <div class="w head">
-      <h1 id="title">Sign in</h1>
-      <p id="lead">Gym owners and invited coaches sign in here.</p>
-    </div>
-  </header>
+<main id="view">
+<header class="hero" style="background-image:url(group-lift.jpg)"><div class="shade"><div class="w"><nav class="nav"><a class="lock" href="index.html" style="color:#F4F4F1"><svg width="44" height="44" viewBox="7.2 7.2 85.6 85.6" aria-hidden="true"><path d="M53.76 14.20A36 36 0 0 1 85.80 46.24" fill="none" stroke="#F4F4F1" stroke-width="14"/><path d="M85.80 53.76A36 36 0 0 1 53.76 85.80" fill="none" stroke="#F2C230" stroke-width="14"/><path d="M46.24 85.80A36 36 0 0 1 14.20 53.76" fill="none" stroke="#F4F4F1" stroke-width="14"/><path d="M14.20 46.24A36 36 0 0 1 46.24 14.20" fill="none" stroke="#F2C230" stroke-width="14"/></svg><div><b>OMR</b><span>Retention</span></div></a><div class="links"><a href="how-it-works.html">How it works</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="https://app.omrretention.com/">Sign in</a><a class="btn sm" href="free-check.html">Free retention check</a></div></nav></div><div class="w body"><div><h1>Keep the members you already paid to get</h1><p class="lead">OMR Retention spots the members who are drifting away from your CrossFit or strength gym, and helps your coaches bring them back before they cancel.</p><div class="ctas"><a class="btn" href="free-check.html">Get my free retention check</a><a class="btn ghost" href="how-it-works.html">See how it works</a></div><p class="small" style="color:#C9CBC6;margin-top:14px">A free one-page report and a 30-minute call. No cost and nothing to sign.</p></div><div></div></div></div></header>
+<section class="band yel"><div class="w statline"><div class="big">1 in 3</div><div><h2 style="margin-bottom:.2em">Members leave quietly</h2><p>Gyms lose about a third of their members every year. Most don't say they're leaving. They miss a week, then two, and the cancellation is the first sign.</p></div></div></section>
+<section class="band" aria-roledescription="carousel" aria-label="Features"><div class="w fs" id="fs" data-i="0">
+<div class="fs-top"><div class="fs-tabs" role="tablist" aria-label="Choose a feature"><button role="tab" data-fs="0" aria-selected="true" aria-controls="fs-s0">Early warning</button><button role="tab" data-fs="1" aria-selected="false" aria-controls="fs-s1">First 90 days</button><button role="tab" data-fs="2" aria-selected="false" aria-controls="fs-s2">Milestones</button><button role="tab" data-fs="3" aria-selected="false" aria-controls="fs-s3">Reports</button><button role="tab" data-fs="4" aria-selected="false" aria-controls="fs-s4">Win-backs</button></div>
+<div class="fs-ctrl"><span class="fs-count" id="fs-n" aria-live="polite">1 of 5</span><button class="fs-arrow" data-fs="prev" aria-label="Previous feature" disabled>←</button><button class="btn sm fs-next" data-fs="next" id="fs-next">Next: First 90 days →</button></div></div>
+<div class="fs-view"><div class="fs-track"><div class="fs-slide" id="fs-s0" role="tabpanel" aria-roledescription="slide" aria-label="1 of 5" ><div class="split"><div><h2>What one text can change</h2><p style="font-size:19px">After 10 days without a visit, Jordan's coach gets a heads-up and sends a short text. Jordan is back two days later.</p><p class="small">Sample gym, members and numbers. Not results from a real gym.</p></div><div class="card"><div class="weeks"><div>Week 1</div><div>Week 2</div><div>Week 3</div><div>Week 4</div></div><div class="dots" aria-hidden="true"><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="txt"></i><i class=""></i><i class="on"></i><i class="on"></i></div><div class="legend" style="margin-top:12px"><span><i style="background:#15171C"></i>Came in</span><span><i style="background:#E2E3DF"></i>Missed a usual day</span><span><i style="background:#F2C230;box-shadow:inset 0 0 0 2px #15171C"></i>Coach text</span></div><div class="draft" style="margin-top:16px">Hey Jordan, we've missed you at the 6 AM class. Want me to save you a spot Thursday?</div></div></div></div><div class="fs-slide" id="fs-s1" role="tabpanel" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true" inert><div class="split"><div><h2>New members who never got started</h2><p style="font-size:19px">Nearly one in five new members quits in the first 90 days. If a new member hasn't come in by day 7, their coach hears about it and the member gets a friendly email you approved.</p><p class="small">Sample gym, members and numbers. Not results from a real gym.</p></div><div class="card"><h3 style="margin-bottom:16px">Ridgeline's new members since September</h3><div class="steps"><div><b>12</b><span style="font-size:14px;color:#52555C">joined</span></div><div><b>11</b><span style="font-size:14px;color:#52555C">came in week one</span></div><div><b>8</b><span style="font-size:14px;color:#52555C">reached 5 visits</span></div><div><b>7</b><span style="font-size:14px;color:#52555C">still here at 90 days</span></div></div><div class="draft" style="margin-top:18px"><b>Day 7 heads-up to Coach Sam:</b> Priya joined 7 days ago and hasn't been in yet.</div></div></div></div><div class="fs-slide" id="fs-s2" role="tabpanel" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true" inert><div class="split"><div><h2>Celebrate the early wins</h2><p style="font-size:19px">Members get a note from your gym at 10 visits, 25 visits and 3 months, so the habit gets noticed while it is still forming.</p><p class="small">Sample gym, members and numbers. Not results from a real gym.</p></div><div class="card"><h3 style="margin-bottom:6px">Maya L. is one visit from 10</h3><p class="small" style="margin-bottom:14px">Joined 5 weeks ago</p><div class="prog" style="height:14px"><i style="width:90%;background:#F2C230;box-shadow:inset 0 0 0 2px #15171C"></i></div><div class="mile"><span>0</span><span>10 visits</span><span>25</span></div><div class="draft" style="margin-top:18px"><b>Email you approved once:</b> Ten visits in, Maya! That's a real habit. See you at the next class.</div></div></div></div><div class="fs-slide" id="fs-s3" role="tabpanel" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true" inert><div class="split"><div><h2>See what's working, every week</h2><p style="font-size:19px">A weekly email and a live Reports page show who is still visiting, how new members are settling in and which check-ins brought people back.</p><p class="small">Sample gym, members and numbers. Not results from a real gym.</p></div><div class="card"><h3 style="margin-bottom:14px">Members at risk, last 6 weeks</h3><div class="bars"><div class="b "><span>Nov 9</span><i style="width:90%"></i><span>9</span></div><div class="b "><span>Nov 16</span><i style="width:80%"></i><span>8</span></div><div class="b "><span>Nov 23</span><i style="width:80%"></i><span>8</span></div><div class="b "><span>Nov 30</span><i style="width:60%"></i><span>6</span></div><div class="b "><span>Dec 7</span><i style="width:50%"></i><span>5</span></div><div class="b hi"><span>Dec 14</span><i style="width:30%"></i><span>3</span></div></div><p style="margin:14px 0 0;font-weight:600">6 members came back after a check-in this month.</p></div></div></div><div class="fs-slide" id="fs-s4" role="tabpanel" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true" inert><div class="split"><div><h2>Invite them back</h2><p style="font-size:19px">Friendly messages to members who cancelled, with an offer you approve.</p><p class="small">Sample gym, members and numbers. Not results from a real gym.</p></div><div class="card"><h3 style="margin-bottom:6px">Sam K. cancelled 2 months ago</h3><p class="small" style="margin-bottom:14px">Came 3 times a week for a year before leaving</p><div class="draft"><b>Message you approve:</b> Hi Sam, we've missed you at the 5:30 class. If you'd like to come back, your first week is on us.</div></div></div></div></div></div>
+</div></section>
 
-  <main><div class="w"><div class="grid">
-    <div class="panel">
-      <!-- Sign in -->
-      <form id="f-signin" novalidate>
-        <label for="si-email">Email</label>
-        <input id="si-email" type="email" autocomplete="username" inputmode="email" required>
-        <div class="row"><label for="si-pass">Password</label><button class="linkbtn sm" type="button" data-show="si-pass" aria-controls="si-pass">Show</button></div>
-        <input id="si-pass" type="password" autocomplete="current-password" required>
-        <p class="forgot"><button class="linkbtn" type="button" data-go="forgot">Forgot your password?</button></p>
-        <button class="btn blue" type="submit">Sign in</button>
-        <p class="msg" role="alert" hidden></p>
-        <p class="note">New to OMR Retention, or invited by your gym owner? <button class="linkbtn" type="button" data-go="create">Create your account</button></p>
-      </form>
-
-      <!-- Create account -->
-      <form id="f-create" novalidate hidden>
-        <label for="cr-email">Email</label>
-        <input id="cr-email" type="email" autocomplete="username" inputmode="email" required>
-        <p class="hint">Coaches: use the email your gym owner invited.</p>
-        <div class="row"><label for="cr-pass">Password</label><button class="linkbtn sm" type="button" data-show="cr-pass" aria-controls="cr-pass">Show</button></div>
-        <input id="cr-pass" type="password" autocomplete="new-password" minlength="8" required>
-        <p class="hint">At least 8 characters.</p>
-        <button class="btn blue" type="submit">Create account</button>
-        <p class="msg" role="alert" hidden></p>
-        <p class="note">Already have an account? <button class="linkbtn" type="button" data-go="signin">Sign in</button></p>
-      </form>
-
-      <!-- Forgot password -->
-      <form id="f-forgot" novalidate hidden>
-        <label for="fg-email">Email</label>
-        <input id="fg-email" type="email" autocomplete="username" inputmode="email" required>
-        <button class="btn blue" type="submit">Email me a reset link</button>
-        <p class="msg" role="alert" hidden></p>
-        <p class="note"><button class="linkbtn" type="button" data-go="signin">Back to sign in</button></p>
-      </form>
-
-      <!-- New password, after the reset link -->
-      <form id="f-reset" novalidate hidden>
-        <div class="row"><label for="rs-pass">New password</label><button class="linkbtn sm" type="button" data-show="rs-pass" aria-controls="rs-pass">Show</button></div>
-        <input id="rs-pass" type="password" autocomplete="new-password" minlength="8" required>
-        <p class="hint">At least 8 characters.</p>
-        <button class="btn blue" type="submit">Save password and sign in</button>
-        <p class="msg" role="alert" hidden></p>
-      </form>
-    </div>
-
-    <aside class="side">
-      <h2>New to OMR Retention?</h2>
-      <p>New gyms start with a free retention check: a 30-minute call and a report on which members are slipping.</p>
-      <a href="https://omrretention.com/free-check.html">Book a free check</a>
-    </aside>
-  </div></div></main>
-
-  <footer><div class="w"><p>© 2026 OMR Retention · Denver, Colorado · <a href="https://omrretention.com/">omrretention.com</a></p></div></footer>
-
-  <script type="module">
-    import { supabase, show } from "./supabase.js";
-    const $ = (id) => document.getElementById(id);
-    const HEAD = {
-      signin: ["Sign in", "Gym owners and invited coaches sign in here."],
-      create: ["Create your account", "Gym owners and invited coaches both start here."],
-      forgot: ["Reset your password", "We'll email you a link to set a new one."],
-      reset: ["Set a new password", "Choose a password you'll use to sign in from now on."],
-    };
-    const ok = (e) => /^\S+@\S+\.\S+$/.test(e);
-    const val = (id) => $(id).value.trim().toLowerCase();
-    const msg = (form, text, err = false) => show($(form).querySelector(".msg"), text, err);
-
-    function go(view) {
-      for (const v of Object.keys(HEAD)) $("f-" + v).hidden = v !== view;
-      [$("title").textContent, $("lead").textContent] = HEAD[view];
-      // carry the email across views so nobody types it twice
-      const email = [...document.querySelectorAll("input[type=email]")].map((i) => i.value).find(Boolean) || "";
-      for (const i of document.querySelectorAll("input[type=email]")) i.value = email;
-      for (const m of document.querySelectorAll(".msg")) show(m, "");
-      const first = $("f-" + view).querySelector("input");
-      first?.focus();
-    }
-
-    async function busy(form, label, fn) {
-      const btn = $(form).querySelector("button[type=submit]"), was = btn.textContent;
-      btn.disabled = true; btn.textContent = label;
-      try { await fn(); } finally { btn.disabled = false; btn.textContent = was; }
-    }
-
-    // A reset link brings people back here signed in for one step: set a new password.
-    let recovering = location.hash.includes("type=recovery");
-    supabase.auth.onAuthStateChange((event) => { if (event === "PASSWORD_RECOVERY") { recovering = true; go("reset"); } });
-    const { data } = await supabase.auth.getSession();
-    if (recovering) go("reset");
-    else if (data.session) location.replace("app.html");
-
-    document.addEventListener("click", (e) => {
-      const g = e.target.closest("[data-go]"); if (g) go(g.dataset.go);
-      const s = e.target.closest("[data-show]");
-      if (s) { const i = $(s.dataset.show), hide = i.type === "text"; i.type = hide ? "password" : "text"; s.textContent = hide ? "Show" : "Hide"; }
-    });
-
-    $("f-signin").addEventListener("submit", (e) => { e.preventDefault(); busy("f-signin", "Signing in…", async () => {
-      const email = val("si-email"), password = $("si-pass").value;
-      if (!ok(email) || !password) return msg("f-signin", "Enter your email and password.", true);
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
-      if (!error) return location.replace("app.html");
-      msg("f-signin", /confirm/i.test(error.message)
-        ? "Confirm your email first: open the email from OMR Retention and tap the link."
-        : "That email and password don't match. Try again, or reset your password.", true);
-    }); });
-
-    $("f-create").addEventListener("submit", (e) => { e.preventDefault(); busy("f-create", "Creating…", async () => {
-      const email = val("cr-email"), password = $("cr-pass").value;
-      if (!ok(email)) return msg("f-create", "Enter the email you use at your gym.", true);
-      if (password.length < 8) return msg("f-create", "Use at least 8 characters for your password.", true);
-      const { data, error } = await supabase.auth.signUp({
-        email, password, options: { emailRedirectTo: new URL("app.html", location.href).href },
-      });
-      if (error) return msg("f-create", "That didn't work: " + error.message, true);
-      if (data.session) return location.replace("app.html");
-      // Supabase answers this way when the email already has an account
-      if (data.user && data.user.identities?.length === 0)
-        return msg("f-create", "That email already has an account. Sign in, or use Forgot your password to set one.", true);
-      msg("f-create", "Almost done. Open the email from OMR Retention and tap the link to confirm, then you're in.");
-    }); });
-
-    $("f-forgot").addEventListener("submit", (e) => { e.preventDefault(); busy("f-forgot", "Sending…", async () => {
-      const email = val("fg-email");
-      if (!ok(email)) return msg("f-forgot", "Enter the email you sign in with.", true);
-      const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/" });
-      if (error) return msg("f-forgot", "That didn't send: " + error.message, true);
-      msg("f-forgot", "If that email has an account, a reset link is on its way. It works once.");
-    }); });
-
-    $("f-reset").addEventListener("submit", (e) => { e.preventDefault(); busy("f-reset", "Saving…", async () => {
-      const password = $("rs-pass").value;
-      if (password.length < 8) return msg("f-reset", "Use at least 8 characters for your password.", true);
-      const { error } = await supabase.auth.updateUser({ password });
-      if (error) return msg("f-reset", "That didn't save: " + error.message, true);
-      location.replace("app.html");
-    }); });
-  </script>
+<section class="yel cta"><div class="w"><div><h2>Start with a free retention check</h2><p>Find out how many members you lost in the last 90 days and who is at risk right now. It's free, and there's nothing to sign.</p></div><div class="cta-act"><a class="btn sm" href="https://cal.com/omrretention/30min" style="background:var(--dk);color:var(--y)">Book my free check</a><span class="small" style="color:var(--dk)">Or email <a href="mailto:aj@omrretention.com" style="color:inherit">aj@omrretention.com</a></span></div></div></section><footer class="site"><div class="w"><a class="lock" href="index.html" style="color:#F4F4F1"><svg width="32" height="32" viewBox="7.2 7.2 85.6 85.6" aria-hidden="true"><path d="M53.76 14.20A36 36 0 0 1 85.80 46.24" fill="none" stroke="#F4F4F1" stroke-width="14"/><path d="M85.80 53.76A36 36 0 0 1 53.76 85.80" fill="none" stroke="#F2C230" stroke-width="14"/><path d="M46.24 85.80A36 36 0 0 1 14.20 53.76" fill="none" stroke="#F4F4F1" stroke-width="14"/><path d="M14.20 46.24A36 36 0 0 1 46.24 14.20" fill="none" stroke="#F2C230" stroke-width="14"/></svg><div><b>OMR</b><span>Retention</span></div></a><nav><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="free-check.html">Free retention check</a><a href="coming-soon.html">Coming soon</a></nav><span>© 2026 OMR Retention · Denver, Colorado</span></div></footer>
+</main>
+<script src="omr.js"></script>
 </body>
 </html>
