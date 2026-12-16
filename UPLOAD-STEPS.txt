@@ -1,7 +1,0 @@
-App: new logo and Bumper Plate colors (4 files)
-
-1. On GitHub, open the omr-platform repo (account OMRRetention), then open the web folder.
-2. Click Add file > Upload files.
-3. Drag in these 4 files: styles.css, omr-logo-yellow.svg, favicon.svg, apple-touch-icon.png. They go inside web, replacing the old copies. Don't upload this steps file.
-4. Commit message: "New ring logo and Bumper Plate colors". Click Commit changes.
-5. Give it a few minutes, then open app.omrretention.com and refresh. The logo file keeps its old name (omr-logo-yellow.svg) so no page needs changing.
