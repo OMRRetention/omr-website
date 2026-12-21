@@ -32,8 +32,8 @@ function calc(){
   var f=function(n){return '$'+n.toLocaleString('en-US')};
   var t=function(c){return m>=c?'Pays for itself '+(m/c).toFixed(1)+' times':'Covers '+Math.round(m/c*100)+'% of it'};
   document.getElementById('c-pv').textContent=f(p);document.getElementById('c-kv').textContent=k;
-  document.getElementById('c-m').textContent=f(m);document.getElementById('c-s').textContent=t(149);
-  document.getElementById('c-g').textContent=t(299);var d=document.getElementById('c-d');if(d)d.textContent=t(400);
+  document.getElementById('c-m').textContent=f(m);
+  [['c-s',149],['c-g',349],['c-d',500]].forEach(function(r){var el=document.getElementById(r[0]);if(el)el.textContent=t(+el.dataset.price||r[1])});
 }
 if(calcBox){document.addEventListener('input',function(e){if(e.target.closest('#calc'))calc()});calc();}
 })();
