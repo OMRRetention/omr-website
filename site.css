@@ -266,3 +266,17 @@ footer.site a{text-decoration:none}
 .rep-fine{border-top:1px solid #E4E4DF;padding-top:16px;margin:0;font-size:13px;line-height:1.5}
 @media(max-width:860px){.rep-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.rep-t thead{display:none}.rep-t tr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid #EFEFEB}.rep-t td{padding:0;border:0}.rep-t td:nth-child(3),.rep-t td:nth-child(4){grid-column:1/-1;white-space:normal}.rep-t td:last-child{font-size:14px}.rep-bars li{grid-template-columns:5.5em minmax(0,1fr) 6.5em}.rep-meta{gap:18px}}
+
+/* Dec 23 fixes */
+/* phone menu: drop the FAQ border and padding that details picks up, and make the icon button a round 44px target */
+.nav .mm{border:0;padding:0}
+.nav .mm summary{min-height:40px;font:600 15px Inter,system-ui,sans-serif}
+@media(max-width:420px){.nav .mm summary{width:44px;height:44px;min-height:44px;padding:0;justify-content:center;border-radius:50%}}
+/* keyboard focus: dark ring on light and yellow areas, yellow ring on dark areas */
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--dk);outline-offset:3px}
+.dark :focus-visible,.hero :focus-visible,footer.site :focus-visible,.card[style*="--dk"] :focus-visible,.walk-frame :focus-visible{outline-color:var(--y)}
+/* footer links: bigger tap targets on phones */
+@media(max-width:760px){footer.site nav{gap:2px 18px}footer.site nav a{display:inline-flex;align-items:center;min-height:44px}}
+/* desktop nav: keep each link on one line; use the short button label on narrow screens */
+.nav .links a{white-space:nowrap}
+@media(max-width:1020px){.nav .links{gap:16px}.nav .links .btn .bl{display:none}.nav .links .btn .bs{display:inline}}
