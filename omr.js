@@ -37,3 +37,9 @@ function calc(){
 }
 if(calcBox){document.addEventListener('input',function(e){if(e.target.closest('#calc'))calc()});calc();}
 })();
+
+/* Chat: loads after the page is ready, so it never slows the page down */
+(function(){
+function go(){var s=document.createElement('script');s.src='omr-chat.js';s.async=true;document.body.appendChild(s)}
+if(document.readyState==='complete')go();else addEventListener('load',go);
+})();
