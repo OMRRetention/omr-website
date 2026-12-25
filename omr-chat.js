@@ -825,9 +825,13 @@ var HEAD = { 0: 'About OMR', 11: 'Keeping your members' };
 /* ---------- Look ---------- */
 var CSS = ':host{all:initial}*{box-sizing:border-box;min-width:0}' +
 '.l,.p{font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#15171C}' +
-'.l{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:9px;min-height:52px;padding:0 20px 0 16px;border:2px solid #15171C;border-radius:999px;background:#F2C230;font-weight:700;cursor:pointer;box-shadow:0 0 0 2px #F4F4F1,0 8px 22px rgba(21,23,28,.28);transition:opacity .15s,transform .15s}' +
+'.l{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:11px;min-height:64px;padding:0 26px 0 22px;font-size:19px;border:2px solid #15171C;border-radius:999px;background:#F2C230;font-weight:700;cursor:pointer;box-shadow:0 0 0 2px #F4F4F1,0 8px 22px rgba(21,23,28,.28);transition:opacity .15s,transform .15s}' +
 '.l.away:not(:focus-visible){opacity:0;transform:translateY(12px);pointer-events:none}' +
-'.l.mini{padding:0 13px}.l.mini span{display:none}.l[hidden],.p[hidden]{display:none}' +
+'.l.mini{padding:0 16px}.l.mini span{display:none}.l[hidden],.p[hidden],.w[hidden]{display:none}' +
+'.w{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 78px);z-index:60;width:320px;max-width:calc(100vw - 32px);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#15171C;background:#F4F4F1;border:2px solid #15171C;border-radius:16px;box-shadow:0 0 0 2px #F4F4F1,0 14px 36px rgba(21,23,28,.3);transition:opacity .25s,transform .25s}' +
+'.w.away:not(:focus-within){opacity:0;pointer-events:none}.w.out{opacity:0;transform:translateY(10px)}.w:after{content:"";position:absolute;right:46px;bottom:-9px;width:14px;height:14px;background:#fff;border:solid #15171C;border-width:0 2px 2px 0;transform:rotate(45deg)}' +
+'.w .h{padding:2px 2px 2px 14px;border-radius:13px 13px 0 0}.w .h b{flex:1;font:700 16px/1.2 Archivo,Inter,sans-serif}.w .h>svg{width:26px;height:26px}' +
+'.wm{display:block;width:100%;padding:13px 16px 15px;border:0;border-radius:0 0 13px 13px;background:#fff;color:#15171C;font:inherit;text-align:left;cursor:pointer}.wm b{display:block;font:700 18px/1.3 Archivo,Inter,sans-serif;margin-bottom:3px}' +
 '.p{position:fixed;right:20px;bottom:20px;z-index:61;width:392px;height:min(640px,calc(100vh - 40px));display:flex;flex-direction:column;background:#F4F4F1;border:2px solid #15171C;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(21,23,28,.35)}' +
 '.h{display:flex;align-items:center;gap:11px;padding:11px 8px 11px 16px;background:#15171C;color:#F4F4F1}' +
 '.h div{flex:1}.h h2{margin:0;font:700 18px/1.2 Archivo,Inter,sans-serif}.h span{font-size:14px;color:#C9CBC6}' +
@@ -849,18 +853,19 @@ var CSS = ':host{all:initial}*{box-sizing:border-box;min-width:0}' +
 '.s{width:48px;flex:none;border:0;border-radius:10px;background:#1F4FA8;color:#fff;cursor:pointer;display:grid;place-items:center}.s:hover{background:#183F87}' +
 '.v{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}' +
 'button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1F4FA8;outline-offset:2px}.l:focus-visible{outline-offset:4px}.x:focus-visible{outline-color:#F2C230}.b:focus-visible{outline:2px solid #1F4FA8;outline-offset:2px}' +
-'@media(max-width:600px){.p{inset:0 auto auto 0;width:100%;height:100vh;height:100dvh;border:0;border-radius:0}.h{padding-top:max(11px,env(safe-area-inset-top))}.q{padding-bottom:max(11px,env(safe-area-inset-bottom))}.b,.u{max-width:96%}}' +
-'@media(prefers-reduced-motion:reduce){.l{transition:none}}@media print{.l,.p{display:none}}';
+'@media(max-width:600px){.l{min-height:58px;padding:0 22px 0 18px;font-size:18px}.l.mini{padding:0 15px}.w{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 71px);width:300px}.w:after{right:42px}.p{inset:0 auto auto 0;width:100%;height:100vh;height:100dvh;border:0;border-radius:0}.h{padding-top:max(11px,env(safe-area-inset-top))}.q{padding-bottom:max(11px,env(safe-area-inset-bottom))}.b,.u{max-width:96%}}' +
+'@media(prefers-reduced-motion:reduce){.l,.w{transition:none}}@media print{.l,.p,.w{display:none}}';
 var RING = '<svg width="34" height="34" viewBox="7.2 7.2 85.6 85.6" aria-hidden="true" fill="none" stroke-width="14"><path d="M53.76 14.2A36 36 0 0 1 85.8 46.24" stroke="#F4F4F1"/><path d="M85.8 53.76A36 36 0 0 1 53.76 85.8" stroke="#F2C230"/><path d="M46.24 85.8A36 36 0 0 1 14.2 53.76" stroke="#F4F4F1"/><path d="M14.2 46.24A36 36 0 0 1 46.24 14.2" stroke="#F2C230"/></svg>';
 
 var host = document.createElement('div'); host.id = 'omr-chat';
 var root = host.attachShadow({ mode: 'open' });
 root.innerHTML = '<style>' + CSS + '</style>' +
-'<button class="l" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Chat with the automated helper"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg><span>Chat</span></button>' +
+'<button class="l" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Chat with the automated helper"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg><span>Chat</span></button>' +
 '<section class="p" role="dialog" aria-labelledby="t" hidden><div class="h">' + RING + '<div><h2 id="t">OMR chat</h2><span>Automated helper, not a live person</span></div><button class="x" type="button" aria-label="Close chat"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16"/></svg></button></div>' +
 '<div class="g" role="group" aria-label="Conversation" tabindex="0"></div><div class="v" aria-live="polite"></div>' +
 '<div class="q"><form><label class="v" for="i">Type a question</label><input id="i" type="text" maxlength="300" placeholder="Type a question" autocomplete="off" enterkeyhint="send"><button class="s" type="submit" aria-label="Send question"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg></button></form>' +
-'<p class="n">What you type stays in your browser' + (LIST.on ? ', unless you join the email list' : '') + '.</p></div></section>';
+'<p class="n">What you type stays in your browser' + (LIST.on ? ', unless you join the email list' : '') + '.</p></div></section>' +
+'<div class="w out" role="group" aria-label="Welcome" hidden><div class="h">' + RING + '<b>OMR chat</b><button class="x" type="button" aria-label="Close welcome message"><svg width="16" height="16" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16"/></svg></button></div><button class="wm" type="button"><b>Welcome to OMR!</b><span></span></button></div><div class="v ws" aria-live="polite"></div>';
 document.body.appendChild(host);
 var $ = function (s) { return root.querySelector(s); };
 var L = $('.l'), P = $('.p'), G = $('.g'), I = $('#i'), say = $('.v[aria-live]');
@@ -954,6 +959,37 @@ function typed(v, focus) {
 $('.q form').onsubmit = function (ev) { ev.preventDefault(); var v = I.value.trim(); if (!v) return; I.value = ''; typed(v, phone.matches); /* on phones, moving to the answer puts the keyboard away */ };
 
 /* ---------- Open and close ---------- */
+/* ---------- Homepage welcome ----------
+   Shows once per visit, on the homepage only. Goes away after STAY unless the visitor
+   points at it, taps it or tabs into it. It never takes the keyboard. */
+var STAY = 5000;
+var HOME = (PREVIEW ? /\/(index\.html)?$/ : /^\/(index(\.html)?)?$/).test(location.pathname);
+var W = $('.w'), held = false, timer = 0;
+function greeted() { try { return sessionStorage.getItem('omr-chat-hi'); } catch (e) { return ''; } }
+function wait() { clearTimeout(timer); if (!W.hidden && !held && !document.hidden) timer = setTimeout(bye, STAY); }
+function hold() { held = true; clearTimeout(timer); }
+function bye(now) {
+  if (W.hidden) return;
+  clearTimeout(timer); W.classList.add('out');
+  var end = function () { if (held && now !== true) { W.classList.remove('out'); return; } W.hidden = true; place(); };
+  if (now === true) end(); else setTimeout(end, 260);
+}
+function hello() {
+  if (!HOME || greeted() || log.length || !P.hidden) return;
+  if (document.hidden) { document.addEventListener('visibilitychange', hello, { once: true }); return; }
+  try { sessionStorage.setItem('omr-chat-hi', '1'); } catch (e) {}
+  $('.wm span').textContent = 'If you have any questions, ' + (matchMedia('(hover:none)').matches ? 'tap' : 'click') + ' the Chat button below.';
+  held = false; W.hidden = false; place(); W.offsetWidth; W.classList.remove('out');
+  $('.ws').textContent = 'Welcome to OMR! If you have any questions, use the Chat button.';
+  wait();
+}
+W.addEventListener('pointerenter', hold); W.addEventListener('pointerdown', hold); W.addEventListener('focusin', hold);
+L.addEventListener('pointerenter', hold); L.addEventListener('focus', hold);
+document.addEventListener('visibilitychange', wait);
+$('.wm').onclick = function () { open(true); };
+$('.w .x').onclick = function () { var f = root.activeElement === this; bye(true); if (f) L.focus({ preventScroll: true }); };
+W.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); bye(true); L.focus({ preventScroll: true }); } });
+
 var phone = matchMedia('(max-width:600px)'), page = document.getElementById('view'), started = false;
 function fit() { /* keep the text box above the phone keyboard */
   var v = window.visualViewport; if (!v || P.hidden || !phone.matches) { P.style.height = P.style.top = ''; return; }
@@ -961,6 +997,7 @@ function fit() { /* keep the text box above the phone keyboard */
 }
 function modal(on) { if (page) page.inert = on; document.documentElement.style.overflow = on ? 'hidden' : ''; if (on) P.setAttribute('aria-modal', 'true'); else P.removeAttribute('aria-modal'); }
 function open(focus) {
+  bye(true);
   P.hidden = false; L.hidden = true; L.setAttribute('aria-expanded', 'true');
   if (!started) { started = true; var kept = log; if (kept.length) { kept.forEach(function (e, i) { draw(e).forEach(function (n, j) { if (n && (j === 0 || i === kept.length - 1)) G.appendChild(n); }); }); G.scrollTop = G.scrollHeight; } else add({ id: 'hi' }); }
   modal(phone.matches); fit(); save();
@@ -968,7 +1005,7 @@ function open(focus) {
 }
 function close() { P.hidden = true; L.hidden = false; L.setAttribute('aria-expanded', 'false'); modal(false); fit(); save(); place(); L.focus({ preventScroll: true }); }
 L.onclick = function () { open(true); };
-$('.x').onclick = close;
+$('.p .x').onclick = close;
 P.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') { e.stopPropagation(); close(); }
   if (e.key === 'Tab' && phone.matches) { /* full screen on phones: keep Tab inside */
@@ -980,19 +1017,21 @@ phone.addEventListener('change', function () { if (!P.hidden) { modal(phone.matc
 if (window.visualViewport) { visualViewport.addEventListener('resize', fit); visualViewport.addEventListener('scroll', fit); }
 
 /* ---------- Step aside when a page button is underneath ---------- */
-var pad = el('style'); pad.textContent = '@media(max-width:1330px){footer.site{padding-bottom:64px}}'; document.head.appendChild(pad);
+var pad = el('style'); pad.textContent = '@media(max-width:1430px){footer.site{padding-bottom:78px}}'; document.head.appendChild(pad);
 var tick = 0, lastY = scrollY;
 function place() {
   tick = 0; if (!P.hidden) return;
-  /* on phones, shrink to the icon while the visitor reads down the page */
-  if (Math.abs(scrollY - lastY) > 4 || scrollY < 80) { L.classList.toggle('mini', phone.matches && scrollY >= 80 && scrollY > lastY); lastY = scrollY; }
-  var w = innerWidth, h = innerHeight, r = { l: w - 20 - L.offsetWidth, t: h - 16 - 56, r: w - 12, b: h - 12 };
+    /* on phones, shrink to the icon while the visitor reads down the page */
+  if (Math.abs(scrollY - lastY) > 4 || scrollY < 80) { L.classList.toggle('mini', W.hidden && phone.matches && scrollY >= 80 && scrollY > lastY); lastY = scrollY; }
+  var w = innerWidth, h = innerHeight, r = { l: w - 20 - L.offsetWidth, t: h - 20 - L.offsetHeight, r: w - 12, b: h - 12 };
   var hit = [].some.call(document.querySelectorAll('#view a,#view button,#view input,#view select,footer.site span,.mm[open]>div'), function (n) { var q = n.getBoundingClientRect(); return q.width && q.left < r.r && q.right > r.l && q.top < r.b && q.bottom > r.t; });
-  L.classList.toggle('away', hit);
+  if (!W.hidden && scrollY < 80) hit = false; /* the welcome points at the button */
+  L.classList.toggle('away', hit); W.classList.toggle('away', hit);
 }
 function later() { if (!tick) tick = requestAnimationFrame(place); }
 addEventListener('scroll', later, { passive: true }); addEventListener('resize', later); document.addEventListener('click', later); place();
 
 /* Bring the conversation back when the visitor moves to another page */
 try { var s = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (s && Array.isArray(s.log)) { log = s.log.filter(function (e) { return e && (e.u || e.id); }); if (s.open && !phone.matches) open(false); } } catch (e) { log = []; }
+setTimeout(hello, 600);
 })();
