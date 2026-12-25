@@ -280,3 +280,9 @@ footer.site a{text-decoration:none}
 /* desktop nav: keep each link on one line; use the short button label on narrow screens */
 .nav .links a{white-space:nowrap}
 @media(max-width:1020px){.nav .links{gap:16px}.nav .links .btn .bl{display:none}.nav .links .btn .bs{display:inline}}
+/* Three steps side by side on a computer, one under another on a phone */
+.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:720px){.steps.three{grid-template-columns:minmax(0,1fr);gap:20px}}
+/* "Watch" in the sample report shared a name with the page width rule */
+.rep-st.w{margin:0;padding:0;max-width:none}
+.now{display:inline-block;margin-left:4px;padding:2px 8px;border-radius:6px;background:var(--y);color:var(--dk);font:700 13px/1.4 Inter,sans-serif;white-space:nowrap}
